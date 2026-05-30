@@ -1,0 +1,225 @@
+:root {
+    --bg-color: #050505;
+    --text-color: #f0f0f0;
+    --accent-color: #ffffff;
+    --card-bg: #0d0d0d;
+    --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- Navigation --- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba(5, 5, 5, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    font-weight: 300;
+    transition: var(--transition);
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--accent-color);
+}
+
+/* --- Hero Minecraft --- */
+.mc-hero {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 5%;
+}
+
+.mc-hero h1 {
+    font-size: 5rem;
+    font-weight: 300;
+    letter-spacing: -1px;
+}
+
+.mc-hero h1 span {
+    font-weight: 700;
+}
+
+.mc-hero .subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 0.5rem;
+    margin-bottom: 3rem;
+    letter-spacing: 1px;
+}
+
+/* Container IP */
+.ip-container {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: var(--card-bg);
+    padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+    gap: 1.5rem;
+    transition: var(--transition);
+}
+
+.ip-container:hover {
+    border-color: var(--accent-color);
+}
+
+#server-ip {
+    font-family: monospace;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+#copy-btn {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#copy-btn:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+#copy-btn.copied {
+    background-color: #222;
+    color: #fff;
+    cursor: default;
+}
+
+/* Ajout : Infos version et crack en dessous de l'IP */
+.server-info {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.4);
+    margin-top: 1rem;
+    letter-spacing: 0.5px;
+}
+
+/* --- Section Règles --- */
+.rules-section {
+    padding: 6rem 5%;
+}
+
+.rules-section h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 5rem;
+    font-weight: 300;
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.rule-card {
+    background-color: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2.5rem;
+    position: relative;
+    transition: var(--transition);
+}
+
+.rule-card:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.rule-number {
+    display: block;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.3);
+    margin-bottom: 1.5rem;
+    font-family: monospace;
+}
+
+.rule-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    font-weight: 400;
+}
+
+.rule-card p {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* --- Section Grades --- */
+.ranks-section {
+    padding: 8rem 5%;
+    text-align: center;
+    background: linear-gradient(180deg, var(--bg-color) 0%, #0a0a0a 100%);
+}
+
+.ranks-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.ranks-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+}
+
+.ranks-section p {
+    color: rgba(255, 255, 255, 0.5);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* --- Animations Scroll (Smooth) --- */
+.hidden {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
